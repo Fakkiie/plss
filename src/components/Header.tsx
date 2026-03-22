@@ -14,8 +14,8 @@ export default function Header() {
             height={80}
             className="h-16 w-16 object-contain"
           />
-          <div className="text-lg font-semibold text-slate-900">
-            Pre-Law Student Society
+          <div className="text-lg font-semibold text-[#4F0118]">
+            Pre-Law Student's Society
           </div>
         </div>
 

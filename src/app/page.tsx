@@ -1,9 +1,46 @@
 import Header from "@/components/Header";
 import ExecutiveCard from "@/components/ExecutiveCard";
+import EventBackgroundTile from "@/components/EventBackgroundTile";
 import { executives } from "@/data/executives";
 import homelanding from "@/assets/homelanding.jpg";
 import aboutpage from "@/assets/aboutpage.jpg";
 import Image from "next/image";
+
+const eventBackgrounds = [
+  {
+    label: "Event 1",
+    title: "Clubs Day",
+    description: "Meet the team, ask questions, and get a quick feel for PLSS.",
+    image: "/meeting.jpg",
+    alt: "Clubs Day background",
+    hoverOriginClass: "origin-center md:origin-left",
+  },
+  {
+    label: "Event 2",
+    title: "Panelist",
+    description: "Hear practical advice and real stories from legal speakers.",
+    image: homelanding,
+    alt: "Panelist background",
+    hoverOriginClass: "origin-center md:origin-right",
+  },
+  {
+    label: "Event 3",
+    title: "Law Panel Events",
+    description:
+      "Multi-speaker conversations about law school and legal careers.",
+    image: aboutpage,
+    alt: "Law Panel Events background",
+    hoverOriginClass: "origin-center md:origin-left",
+  },
+  {
+    label: "Event 4",
+    title: "Law Gala",
+    description: "A polished capstone event with a more social energy.",
+    image: "/meeting.jpg",
+    alt: "Law Gala background",
+    hoverOriginClass: "origin-center md:origin-right",
+  },
+];
 
 export default function Home() {
   return (
@@ -14,35 +51,35 @@ export default function Home() {
         {/* HERO / INTRO */}
         <section
           id="hero"
-          className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+          className="relative flex min-h-screen items-center justify-center overflow-hidden px-4"
         >
           <Image
             src={homelanding}
-            alt="Pre-Law Student Society hero background"
+            alt="Pre-Law Student's Society hero background"
             fill
             className="object-cover"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/60"></div>
-          <div className="mx-auto max-w-4xl text-center relative z-10">
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white drop-shadow-lg">
-              Pre-Law Student Society
+          <div className="relative z-10 mx-auto max-w-4xl text-center">
+            <h1 className="text-3xl font-black text-white drop-shadow-lg sm:text-5xl md:text-6xl">
+              Pre-Law Student&apos;s Society
             </h1>
-            <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-xl text-white drop-shadow-md max-w-2xl mx-auto font-medium">
+            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-white drop-shadow-md sm:mt-6 sm:text-base md:text-xl">
               A student-run community for anyone curious about law school, legal
               careers, and everything in between.
             </p>
 
-            <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="mt-6 flex flex-col flex-wrap items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
               <a
                 href="#join"
-                className="rounded-full bg-white text-[#4F0118] border border-[#4F0118] px-6 sm:px-8 py-2 sm:py-3 text-xs sm:text-sm font-bold hover:bg-slate-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto text-center"
+                className="w-full rounded-full border border-[#4F0118] bg-white px-6 py-2 text-center text-xs font-bold text-[#4F0118] shadow-lg transition-all duration-300 hover:scale-105 hover:bg-slate-100 hover:shadow-xl sm:w-auto sm:px-8 sm:py-3 sm:text-sm"
               >
                 Join Us Today
               </a>
               <a
                 href="#resources"
-                className="rounded-full border-2 border-white text-white px-6 sm:px-8 py-2 sm:py-3 text-xs sm:text-sm font-bold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm w-full sm:w-auto text-center"
+                className="w-full rounded-full border-2 border-white px-6 py-2 text-center text-xs font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10 sm:w-auto sm:px-8 sm:py-3 sm:text-sm"
               >
                 View Resources & Events
               </a>
@@ -53,7 +90,7 @@ export default function Home() {
         {/* ABOUT US */}
         <section
           id="about"
-          className="min-h-screen flex items-center justify-center px-4 scroll-mt-16 transition-all duration-700 ease-in-out relative overflow-hidden"
+          className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
         >
           <Image
             src={aboutpage}
@@ -61,20 +98,23 @@ export default function Home() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 to-white/85"></div>
-          <div className="mx-auto max-w-3xl relative z-10 animate-fade-in">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#4F0118] mb-2">
+          <div className="absolute inset-0 bg-gradient-to-r from-white/60 via-white/72 to-white/68"></div>
+          <div className="relative z-10 mx-auto max-w-3xl animate-fade-in">
+            <h2 className="mb-2 text-2xl font-black text-[#4F0118] sm:text-3xl md:text-4xl">
               About Us
             </h2>
-            <div className="h-1 w-16 rounded-full mb-6" style={{ backgroundColor: "#4F0118" }}></div>
-            <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-slate-700 leading-relaxed animate-slide-up">
-              The Pre-Law Student Society connects undergraduates who are
+            <div
+              className="mb-6 h-1 w-16 rounded-full"
+              style={{ backgroundColor: "#4F0118" }}
+            ></div>
+            <p className="mt-3 text-xs leading-relaxed text-black animate-slide-up sm:mt-4 sm:text-sm md:text-base">
+              The Pre-Law Student&apos;s Society connects undergraduates who are
               exploring law as a future path. We host panels with current law
               students and lawyers, run LSAT and application prep sessions, and
               create a supportive space to ask questions and share resources.
             </p>
             <p
-              className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-slate-700 leading-relaxed animate-slide-up"
+              className="mt-2 text-xs leading-relaxed text-black animate-slide-up sm:mt-3 sm:text-sm md:text-base"
               style={{ animationDelay: "0.2s" }}
             >
               Our mission is to make the journey to law school feel less
@@ -88,18 +128,22 @@ export default function Home() {
         {/* TEAM */}
         <section
           id="team"
-          className="min-h-screen flex items-center justify-center px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
+          className="flex min-h-screen items-center justify-center px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
         >
-          <div className="mx-auto max-w-5xl w-full">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#4F0118] mb-2">
+          <div className="mx-auto w-full max-w-5xl">
+            <h2 className="mb-2 text-2xl font-black text-[#4F0118] sm:text-3xl md:text-4xl">
               Our Team
             </h2>
-            <div className="h-1 w-16 rounded-full mb-6" style={{ backgroundColor: "#4F0118" }}></div>
-            <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-slate-700">
-              Meet the student executives leading the Pre-Law Student Society.
+            <div
+              className="mb-6 h-1 w-16 rounded-full"
+              style={{ backgroundColor: "#4F0118" }}
+            ></div>
+            <p className="mt-2 text-xs text-slate-700 sm:mt-3 sm:text-sm md:text-base">
+              Meet the student executives leading the Pre-Law Student&apos;s
+              Society.
             </p>
 
-            <div className="mt-4 sm:mt-6 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 justify-items-center">
+            <div className="mt-4 grid justify-items-center gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {executives.map((member) => (
                 <ExecutiveCard key={member.name} member={member} />
               ))}
@@ -110,50 +154,23 @@ export default function Home() {
         {/* RESOURCES & EVENTS */}
         <section
           id="resources"
-          className="min-h-screen flex items-center justify-center px-4 scroll-mt-16 transition-all duration-700 ease-in-out relative overflow-hidden"
+          className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
         >
-          {/* Background Image - Full width on mobile, 66% on desktop */}
-          <div className="absolute inset-0 md:right-1/3 overflow-hidden">
-            <Image
-              src="/meeting.jpg"
-              alt="Meeting background"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-slate-50"></div>
-          </div>
-
-          <div className="mx-auto max-w-5xl relative z-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#4F0118] mb-2">
-              Resources & Eventss
-            </h2>
-            <div className="h-1 w-16 rounded-full mb-6" style={{ backgroundColor: "#4F0118" }}></div>
-            <div className="mt-4 sm:mt-6 grid gap-4 sm:gap-6 md:grid-cols-2">
-              <div className="rounded-xl sm:rounded-2xl border border-[#4F0118] bg-white p-4 sm:p-5 shadow-sm">
-                <h3 className="text-xs sm:text-sm font-semibold text-[#4F0118]">
-                  Resources
-                </h3>
-                <ul className="mt-2 sm:mt-3 space-y-1 sm:space-y-2 text-xs text-slate-700">
-                  <li>• LSAT prep tips and study group sign-ups</li>
-                  <li>• Law school application timeline checklist</li>
-                  <li>• Sample personal statements and resume guides</li>
-                  <li>• Links to law school info sessions and fairs</li>
-                </ul>
-              </div>
-              <div className="rounded-xl sm:rounded-2xl border border-[#4F0118] bg-white p-4 sm:p-5 shadow-sm">
-                <h3 className="text-xs sm:text-sm font-semibold text-[#4F0118]">
-                  Sample Events
-                </h3>
-                <ul className="mt-2 sm:mt-3 space-y-1 sm:space-y-2 text-xs text-slate-700">
-                  <li>• Law student Q&amp;A panel</li>
-                  <li>
-                    • &quot;Day in the Life of a Lawyer&quot; speaker series
-                  </li>
-                  <li>• Application workshop &amp; peer review night</li>
-                  <li>• LSAT strategy session and practice review</li>
-                </ul>
-              </div>
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <div className="grid h-full grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:gap-4 sm:p-6 lg:p-8">
+              {eventBackgrounds.map((event) => (
+                <EventBackgroundTile
+                  key={event.title}
+                  label={event.label}
+                  title={event.title}
+                  description={event.description}
+                  image={event.image}
+                  alt={event.alt}
+                  hoverOriginClass={event.hoverOriginClass}
+                />
+              ))}
             </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-50/30 via-slate-50/15 to-slate-50/70"></div>
           </div>
         </section>
 
@@ -185,64 +202,35 @@ export default function Home() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="min-h-screen flex items-center justify-center px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
+          className="flex min-h-screen items-center justify-center bg-[#4F0118] px-4 scroll-mt-16 transition-all duration-700 ease-in-out"
         >
           <div className="mx-auto max-w-3xl px-4 sm:px-0">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#4F0118] mb-2">
+            <h2 className="mb-2 text-2xl font-black text-white sm:text-3xl md:text-4xl">
               Contact Us
             </h2>
-            <div className="h-1 w-16 rounded-full mb-6" style={{ backgroundColor: "#4F0118" }}></div>
-            <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-slate-700">
-              Have questions about events, membership, or collaborations? Send
-              us a message and we&apos;ll get back to you.
+            <div className="mb-6 h-1 w-16 rounded-full bg-white"></div>
+            <p className="mt-2 text-xs text-white/85 sm:mt-3 sm:text-sm md:text-base">
+              Have questions about events, membership, or collaborations?
+              Explore our Linktree for the latest ways to connect with us.
             </p>
-
-            <form className="mt-4 sm:mt-6 grid gap-3 sm:gap-4 max-w-lg">
-              <div>
-                <label className="block text-xs font-medium text-slate-700">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm outline-none focus:border-[#4F0118] focus:ring-1 focus:ring-[#4F0118]"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm outline-none focus:border-[#4F0118] focus:ring-1 focus:ring-[#4F0118]"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700">
-                  Message
-                </label>
-                <textarea
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm outline-none focus:border-[#4F0118] focus:ring-1 focus:ring-[#4F0118]"
-                  rows={4}
-                  placeholder="Tell us how we can help"
-                />
-              </div>
-              <button
-                  type="submit"
-                  className="w-full sm:w-fit rounded-full px-6 sm:px-8 py-2 sm:py-3 text-xs sm:text-sm font-bold text-white border border-[#4F0118] shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-                  style={{ backgroundColor: '#4F0118', filter: 'brightness(0.85)' }}
-                >
-                  Send Message
-                </button>
-            </form>
+            <a
+              href="https://linktr.ee/plssuwin"
+              target="_blank"
+              rel="noreferrer"
+              className="group mt-8 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white px-6 py-3 text-sm font-bold text-[#4F0118] shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+            >
+              <span>Visit Our Linktree</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F0118] text-white transition-transform duration-300 group-hover:translate-x-1">
+                <span className="text-base leading-none">&rarr;</span>
+              </span>
+            </a>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-xs text-slate-600 md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Pre-Law Student Society</span>
+      <footer className="bg-[#4f0118]">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-xs text-white md:flex-row md:items-center md:justify-between">
+          <span>&copy; {new Date().getFullYear()} Pre-Law Student&apos;s Society</span>
           <span>Made by students, for future law students.</span>
         </div>
       </footer>
