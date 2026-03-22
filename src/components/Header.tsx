@@ -20,19 +20,19 @@ export default function Header() {
         </div>
 
         <nav className="hidden gap-6 text-sm font-medium text-slate-700 md:flex">
-          <a href="#about" className="hover:text-primary">
+          <a href="#about" className="hover:text-[#4F0118]">
             About
           </a>
-          <a href="#team" className="hover:text-primary">
+          <a href="#team" className="hover:text-[#4F0118]">
             Team
           </a>
-          <a href="#resources" className="hover:text-primary">
+          <a href="#resources" className="hover:text-[#4F0118]">
             Resources & Events
           </a>
-          <a href="#join" className="hover:text-primary">
+          <a href="#join" className="hover:text-[#4F0118]">
             Join Us
           </a>
-          <a href="#contact" className="hover:text-primary">
+          <a href="#contact" className="hover:text-[#4F0118]">
             Contact
           </a>
         </nav>
